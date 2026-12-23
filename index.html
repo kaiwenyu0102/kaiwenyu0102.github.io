@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
+<title>临时文件传输</title>
+<meta name="description" content="临时文件传输短址入口：端到端加密的双人文件与留言互传，关闭即焚。">
+<meta name="theme-color" content="#07c160">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2307c160'/%3E%3Cpath d='M5 9h9l-2.2-2.2 1-1L17.6 10l-4.8 4.2-1-1L14 11H5zm14 6h-9l2.2 2.2-1 1L6.4 14l4.8-4.2 1 1L10 13h9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#0c2b21;--bg2:#123a2c;--accent:#07c160;--ink:#e8f5e0;--muted:#9fd8b4}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden}
+body{background:linear-gradient(150deg,var(--bg) 0%,var(--bg2) 52%,#0e3327 100%);font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;color:var(--ink)}
+#frame{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:transparent}
+#boot{position:fixed;inset:0;z-index:4;display:grid;place-items:center;background:linear-gradient(150deg,var(--bg) 0%,var(--bg2) 52%,#0e3327 100%);transition:opacity .4s}
+#boot.gone{opacity:0;pointer-events:none}
+#boot .in{display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 24px;text-align:center}
+#boot .ring{width:54px;height:54px;border-radius:16px;background:linear-gradient(140deg,var(--accent),#059048);display:grid;place-items:center;box-shadow:0 8px 28px rgba(7,193,96,.45);animation:pulse 1.6s ease-in-out infinite}
+#boot .ring svg{width:30px;height:30px;fill:#fff}
+#boot b{font-size:16px;font-weight:600;letter-spacing:1px}
+#boot small{font-size:12px;color:var(--muted);line-height:1.7}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+#direct{position:fixed;top:10px;right:10px;z-index:6;padding:6px 13px;border-radius:15px;background:rgba(12,12,12,.72);color:#fff;font-size:12px;letter-spacing:.5px;text-decoration:none;backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.14);transition:background .2s}
+#direct:hover{background:var(--accent)}
+noscript div{position:fixed;inset:0;z-index:8;display:grid;place-items:center;background:var(--bg);color:var(--ink);font-size:14px;text-align:center;padding:24px}
+noscript a{color:var(--accent)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<iframe id="frame" title="临时文件传输" src="https://file-uegp8eaqpqz.qoder.website/" allow="clipboard-write; fullscreen"></iframe>
+<div id="boot"><div class="in">
+  <div class="ring"><svg viewBox="0 0 24 24"><path d="M4 8h12l-3-3 1.4-1.4L20 9l-5.6 5.4L13 13l3-3H4zm16 8H8l3 3-1.4 1.4L4 15l5.6-5.4L11 11l-3 3h12z"/></svg></div>
+  <b>临时文件传输</b>
+  <small id="bootTx">正在进入加密通道…</small>
+</div></div>
+<a id="direct" href="https://file-uegp8eaqpqz.qoder.website/" target="_blank" rel="noopener">直连原址</a>
+<noscript><div>当前浏览器禁用了 JavaScript。<br>请<a href="https://file-uegp8eaqpqz.qoder.website/">点此直连临时文件传输</a>。</div></noscript>
+<script>
+'use strict';
+(function(){
+var frame=document.getElementById('frame'),boot=document.getElementById('boot');
+function fit(){
+  var vv=window.visualViewport;
+  if(vv&&Math.abs(vv.scale-1)<0.01&&vv.height<window.innerHeight-60){frame.style.height=vv.height+'px';frame.style.top=vv.offsetTop+'px';}
+  else{frame.style.height='';frame.style.top='';}
+}
+frame.addEventListener('load',function(){boot.classList.add('gone');});
+setTimeout(function(){if(!boot.classList.contains('gone'))document.getElementById('bootTx').textContent='若长时间空白，请点右上角「直连原址」。';},6000);
+if(window.visualViewport){visualViewport.addEventListener('resize',fit);visualViewport.addEventListener('scroll',fit);}
+window.addEventListener('resize',fit);
+fit();
+})();
+</script>
+</body>
+</html>
